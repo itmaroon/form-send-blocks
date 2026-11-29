@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "itmar/block-class-package",
-            "version": "v1.4.4",
+            "version": "v1.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itmaroon/block-class-package.git",
-                "reference": "8ac10e0d035f3b40d4273ef5c17a3b6244dfb5b3"
+                "reference": "169333927c7418dafe992f68461ae2a6ec2d1e3c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itmaroon/block-class-package/zipball/8ac10e0d035f3b40d4273ef5c17a3b6244dfb5b3",
-                "reference": "8ac10e0d035f3b40d4273ef5c17a3b6244dfb5b3",
+                "url": "https://api.github.com/repos/itmaroon/block-class-package/zipball/169333927c7418dafe992f68461ae2a6ec2d1e3c",
+                "reference": "169333927c7418dafe992f68461ae2a6ec2d1e3c",
                 "shasum": ""
             },
             "require": {
@@ -42,9 +42,9 @@
             "description": "Gutenberg block class package",
             "support": {
                 "issues": "https://github.com/itmaroon/block-class-package/issues",
-                "source": "https://github.com/itmaroon/block-class-package/tree/v1.4.4"
+                "source": "https://github.com/itmaroon/block-class-package/tree/v1.4.5"
             },
-            "time": "2026-08-20T05:47:06+00:00"
+            "time": "2026-09-04T10:44:37+00:00"
         },
         {
             "name": "itmar/loader-package",
@@ -85,16 +85,16 @@
         },
         {
             "name": "itmar/wpsetting-class-package",
-            "version": "v1.3.4",
+            "version": "v1.3.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itmaroon/wpsetting-class-package.git",
-                "reference": "180462cacab84b317ef361539c5e6bbe89451928"
+                "reference": "66b714299774e39ad15601f9fc01711c6822ceb1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itmaroon/wpsetting-class-package/zipball/180462cacab84b317ef361539c5e6bbe89451928",
-                "reference": "180462cacab84b317ef361539c5e6bbe89451928",
+                "url": "https://api.github.com/repos/itmaroon/wpsetting-class-package/zipball/66b714299774e39ad15601f9fc01711c6822ceb1",
+                "reference": "66b714299774e39ad15601f9fc01711c6822ceb1",
                 "shasum": ""
             },
             "require": {
@@ -119,9 +119,9 @@
             "description": "This package contains classes that provide a GUI for configuring various settings in WordPress.",
             "support": {
                 "issues": "https://github.com/itmaroon/wpsetting-class-package/issues",
-                "source": "https://github.com/itmaroon/wpsetting-class-package/tree/v1.3.4"
+                "source": "https://github.com/itmaroon/wpsetting-class-package/tree/v1.3.8"
             },
-            "time": "2025-12-01T03:18:12+00:00"
+            "time": "2026-11-11T05:07:30+00:00"
         }
     ],
     "packages-dev": [],

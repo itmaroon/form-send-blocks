@@ -3,7 +3,7 @@ Contributors:      itmaroon
 Tags:              block, Gutenberg, form, e-mail, contact
 Requires at least: 6.4
 Tested up to:      7.1
-Stable tag:        2.2.2
+Stable tag:        2.2.3
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 8.2.10
@@ -73,6 +73,9 @@ OR…
 7. Transmission result display form (mobile)
 
 == Changelog ==
+= 2.2.3 =
+- Improved: rebuilt with the latest shared packages (itmar-block-packages 3.4.0). No configuration changes are required.
+
 = 2.2.2 =
 - Fixed: opening a template or template part in the Site Editor no longer marks it as changed. The form blocks wrote their own attributes on load (shadow colors, menu flags, block style) now write only when the value really changes, and a transparent background is no longer saved as the shadow base color.
 
@@ -158,6 +161,9 @@ Corrected the function to align label widths with the addition of responsive fon
 First public release
 
 == Upgrade Notice ==
+= 2.2.3 =
+Rebuilt with the latest shared packages. No configuration changes are required.
+
 = 2.2.2 =
 Fixes the Site Editor showing "changes to review" just from opening a template. No configuration changes are required.
 
