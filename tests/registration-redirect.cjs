@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('typescript');
+const js=ts.transpileModule(fs.readFileSync(require('node:path').join(__dirname,'../src/blocks/member-register/registrationRedirect.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+const mod={exports:{}};new Function('exports',js)(mod.exports);const redirect=mod.exports.registrationRedirect;
+test('ordinary registration responses keep the existing completion screen',()=>{for(const r of [undefined,{}, {success:true},{success:false,data:{redirect_url:'/'} }])assert.equal(redirect(r,'https://demo.test/register/'),null);});
+test('server completion accepts same-origin destinations and rejects outside origins',()=>{const r=url=>({success:true,data:{redirect_url:url}});assert.equal(redirect(r('/'),'https://demo.test/register/'),'https://demo.test/');for(const url of ['https://foreign.test/','//foreign.test/','javascript:alert(1)','data:text/html,test'])assert.equal(redirect(r(url),'https://demo.test/register/'),null);});

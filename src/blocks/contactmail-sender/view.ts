@@ -480,11 +480,15 @@ jQuery(function ($) {
 				const notice_content = viewText(displayObj.notice_content);
 				const response_subject = viewText(displayObj.response_subject);
 				const response_content = viewText(displayObj.response_content);
+				// Booking and change forms reuse field names. Read the active form only.
+				const sourceForm = parent_block.closest(".wp-block-itmar-reservation-block").length
+					? parent_block.find("#to_confirm_form")
+					: undefined;
 
 				//message_infoの再構築
 				const rebuild_message_info = `${
 					data?.message ? data.message.text : ""
-				} \n ${message_rebuild(notice_content)} 
+				} \n ${message_rebuild(notice_content, sourceForm)} 
 				`;
 
 				//ローディングマークを出す
@@ -515,7 +519,7 @@ jQuery(function ($) {
 					// フッター（問い合わせ先など）はサーバーが末尾に付ける
 					const rebuild_message_ret = `${
 						data?.message ? data.message.text : ""
-					} \n ${message_rebuild(response_content)}
+					} \n ${message_rebuild(response_content, sourceForm)}
 				`;
 
 					//自動応答メールの送信

@@ -499,7 +499,7 @@ export default function Edit({
 
 	// 問い合わせフォームで入力欄がまだ無いときだけ選択肢を出す
 	const showPicker = form_type === "inquiry" && innerBlocks.length === 0;
-	const { replaceInnerBlocks } = useDispatch(blockEditorStore) as any;
+	const { replaceInnerBlocks } = useDispatch(blockEditorStore.name);
 	const applyVariation = (variation: { innerBlocks: TemplateArray }) => {
 		replaceInnerBlocks(
 			clientId,
@@ -515,7 +515,7 @@ export default function Edit({
 		 *   （空のままだと自動応答が送れない）
 		 */
 		if (!parentClientId) return;
-		const { getBlocks, getBlockAttributes } = selectStore(blockEditorStore) as any;
+		const { getBlocks, getBlockAttributes } = selectStore(blockEditorStore.name);
 		const lines = fieldLines(variation.innerBlocks);
 
 		const confirm = (getBlocks(parentClientId) || []).find(

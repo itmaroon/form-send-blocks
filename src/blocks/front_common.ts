@@ -45,6 +45,7 @@ if (process_area) {
 }
 
 export const errorMap = {
+	pending_user: __('Please complete registration using the confirmation email before logging in.', 'form-send-blocks'),
 	invalid_token: __(
 		"The token has already been used or is invalid.",
 		"form-send-blocks",
@@ -292,18 +293,21 @@ export const processAnimation = (
 };
 
 //メッセージ再構築関数
-export const message_rebuild = (message: string): string => {
+export const message_rebuild = (message: string, sourceForm?: JQuery): string => {
 	const matches = message.match(/\[(.*?)\]/g);
 	if (matches) {
 		matches.forEach((match) => {
 			const key = match.slice(1, -1);
 			//ブロック要素を検出し、その内容を取得
-			let $rep_elm = jQuery(`[name="${key}"], [data-unique_id="${key}"]`);
+			const selector = `[name="${key}"], [data-unique_id="${key}"]`;
+			const $rep_elm = sourceForm?.length ? sourceForm.find(selector) : jQuery(selector);
 			if ($rep_elm.length > 0) {
 				let elm_tag = $rep_elm.prop("tagName").toLowerCase();
 
 				let rep_word: string | number | string[] = "";
-				if (elm_tag === "input" || elm_tag === "textarea") {
+				if (sourceForm?.length && $rep_elm.is(":checkbox")) {
+					rep_word = $rep_elm.filter(":checked").length ? __("Yes", "form-send-blocks") : __("No", "form-send-blocks");
+				} else if (elm_tag === "input" || elm_tag === "textarea") {
 					//input要素かtextarea要素の場合
 					rep_word = $rep_elm.val() || "";
 				} else if (elm_tag === "select") {

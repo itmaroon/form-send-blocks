@@ -16,6 +16,7 @@ import {
 } from "itmar-block-packages/front";
 import { createMemberRegisterStyleCss } from "./StyleMemberRegister";
 import { Attributes } from "./type";
+import { registrationRedirect } from "./registrationRedirect";
 
 //保存済み属性から、React非依存のスコープ付きCSSを適用
 styleDataApply<Attributes>(
@@ -78,6 +79,10 @@ jQuery(function ($) {
 		const back_key = e.originalEvent.submitter?.dataset.back;
 
 		if (click_key === "cancel_key" || back_key === "back") {
+			if (register_block.closest('.itmar-auth-modal').length) {
+				document.dispatchEvent(new CustomEvent('itmar:close-auth-modal'));
+				return;
+			}
 			const params = new URLSearchParams(window.location.search);
 			const redirectUrl = params.get("redirect_to");
 			if (redirectUrl) {
@@ -170,6 +175,12 @@ jQuery(function ($) {
 				isRest as "rest" | "auto",
 			);
 
+			const completedUrl = registrationRedirect(response, window.location.href);
+			if (completedUrl) {
+				window.location.assign(completedUrl);
+				return;
+			}
+
 			// response が存在し、success が true の場合
 			if (response?.success) {
 				ajax_result.status = "success";
@@ -252,6 +263,7 @@ jQuery(function ($) {
 		processAnimation(fieldset_objs.eq(0), fieldset_objs.eq(1), true);
 		//プログレスエリアの処理
 		process_change(fieldset_objs.eq(1), true);
+		animating = false;
 	});
 
 	// クエリパラメータによる処理(本登録の処理)

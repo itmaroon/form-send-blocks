@@ -237,7 +237,7 @@ export default function Edit({
 		},
 		[clientId],
 	);
-	const { selectBlock } = useDispatch(blockEditorStore) as any;
+	const { selectBlock } = useDispatch(blockEditorStore.name);
 
 	/*
 	 * 送信先と差出人名はサイト設定（インスペクターで編集）を使う。

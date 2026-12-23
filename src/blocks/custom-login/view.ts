@@ -12,6 +12,7 @@ import {
 
 import { createCustomLoginStyleCss } from "./StyleCustomLogin";
 import { Attributes } from "./type";
+import { initAuthModals, closeAuthModal } from "../authModal";
 
 const createSiteUrl = (path: string, homeUrl: string): string => {
 	const baseUrl = `${homeUrl.replace(/\/+$/, "")}/`;
@@ -75,6 +76,7 @@ styleDataApply<Attributes>(
 );
 
 jQuery(function ($) {
+	initAuthModals();
 	//アニメーション関連パラメータ
 	let animating = false; //flag to prevent quick multi-click glitches
 
@@ -115,6 +117,10 @@ jQuery(function ($) {
 		const click_key = e.originalEvent.submitter?.dataset.key;
 		const back_key = e.originalEvent.submitter?.dataset.back;
 		if (click_key === "cancel_key" || back_key === "back") {
+			if (login_block.closest('.itmar-auth-modal').length) {
+				closeAuthModal();
+				return;
+			}
 			const params = new URLSearchParams(window.location.search);
 			const redirectUrl = params.get("redirect_to");
 			if (redirectUrl) {
@@ -155,7 +161,11 @@ jQuery(function ($) {
 			dataType: "json",
 		})
 			.done(async function (response) {
-				if (response.success) {
+				if (response.success && response.data?.result !== 'pending_user') {
+					if (login_block.closest('.itmar-auth-modal').length) {
+						window.location.reload();
+						return;
+					}
 					const urlParams = new URLSearchParams(window.location.search);
 
 					// URLパラメータを優先し、指定がなければブロック設定から生成する
@@ -244,9 +254,9 @@ jQuery(function ($) {
 
 					//ブロックに属性を付けてトリガー
 					const thank_result = {
-						status: response.success,
+						status: false,
 						message: response.data.message,
-						error_code: response.data.error_code,
+						error_code: response.data.result === 'pending_user' ? 'pending_user' : response.data.error_code,
 						lost_password_url: response.data.lost_password_url,
 					};
 
@@ -263,6 +273,7 @@ jQuery(function ($) {
 				alert("通信エラーが発生しました：" + error);
 			})
 			.always(function () {
+				animating = false;
 				//ローディングマーク消去
 				removeLoading("", $("#to_login_form"));
 			});

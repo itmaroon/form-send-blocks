@@ -95,3 +95,28 @@
 		transform: rotate(360deg);
 	}
 }
+
+// Dialog shells contain editable, ordinary login and registration blocks.
+.itmar-wrap:has(> .wp-block-itmar-design-group.itmar-auth-modal) {
+	overscroll-behavior: contain;
+	// In the editor, Design Group's isAppear setting controls To Front/To Back.
+	// Force closed/open only on the frontend, including when an editor preview
+	// was saved with isAppear enabled.
+	&:not(.editor-styles-wrapper *) {
+		display: none !important;
+		&:has(> .itmar-auth-modal.is-open:not([hidden])) {
+			display: block !important;
+		}
+	}
+}
+.wp-block-itmar-design-group.itmar-auth-modal {
+	height: 100%;
+	> .group_contents {
+		height: 100%;
+		> .itmar-wrap:has(> .itmar-auth-panel) {
+			max-height: calc(100dvh - 2rem);
+		}
+	}
+}
+// Position, centering, padding, backgrounds and shadows come from Design Group.
+.itmar-auth-register-link[hidden] { display: none !important; }
